@@ -1,12 +1,14 @@
 Name:             libcroco
 Summary:          A CSS2 parsing library
 Version:          0.6.12
-Release:          4%{?dist}
+Release:          4%{?dist}.1
 License:          LGPLv2
 Group:            System Environment/Libraries
 Source:           http://download.gnome.org/sources/libcroco/0.6/%{name}-%{version}.tar.xz
-#Fedora specific patch
-Patch0:    libcroco-0.6.1-multilib.patch
+#Fedora-specific patch
+Patch0:           libcroco-0.6.1-multilib.patch
+# https://gitlab.gnome.org/GNOME/libcroco/-/merge_requests/5
+Patch1:           CVE-2020-12825.patch
 
 BuildRequires:    pkgconfig
 BuildRequires:    glib2-devel
@@ -27,6 +29,7 @@ files to allow you to develop with libcroco.
 %prep
 %setup -q
 %patch0 -p1 -b .multilib
+%patch1 -p1 -b .CVE-2020-12825
 
 %build
 %configure --disable-static
@@ -57,6 +60,10 @@ make check
 %{_datadir}/gtk-doc/html/libcroco
 
 %changelog
+* Thu Aug 06 2020 Michael Catanzaro <mcatanzaro@redhat.com> - 0.6.12-4.1
+- Fix CVE-2020-12825
+  Resolves: #1866484
+
 * Wed Feb 07 2018 Fedora Release Engineering <releng@fedoraproject.org> - 0.6.12-4
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_28_Mass_Rebuild
 
